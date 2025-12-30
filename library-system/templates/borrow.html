@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>借阅图书</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>📘 借阅图书</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="flashes">
+                    {% for msg in messages %}
+                        <li>{{ msg }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        <p><strong>当前操作：</strong>借阅《{{ book[0] }}》</p>
+
+        <form method="post">
+            <label for="user_id"><strong>请选择借书人：</strong></label>
+            <select name="user_id" required>
+                <option value="">-- 选择用户 --</option>
+                {% for user in users %}
+                <option value="{{ user[0] }}">{{ user[1] }}</option>
+                {% endfor %}
+            </select>
+            <br><br>
+            <button type="submit">确认借出</button>
+        </form>
+
+        <br>
+        <a href="/books">返回图书列表</a>
+    </div>
+</body>
+</html>

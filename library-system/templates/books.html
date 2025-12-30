@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>图书列表</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📚 所有图书</h1>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="flashes">
+                    {% for msg in messages %}
+                        <li>{{ msg }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        <table border="1">
+            <tr>
+                <th>ID</th>
+                <th>标题</th>
+                <th>作者</th>
+                <th>库存</th>
+                <th>借阅状态</th>
+                <th>操作</th>
+            </tr>
+            {% for book in books %}
+            <tr>
+                <td>{{ book[0] }}</td>
+                <td>{{ book[1] }}</td>
+                <td>{{ book[2] }}</td>
+                <td>{{ book[3] }}</td>
+                <td>
+                    {% if book[4] %}
+                        ⛔ 已借出
+                        {% if book[6] %}(借给 {{ book[6] }}){% endif %}
+                    {% else %}
+                        ✅ 可借
+                    {% endif %}
+                </td>
+                <td>
+                    {% if not book[4] and book[3] > 0 %}
+                        <a href="/borrow/{{ book[0] }}">借阅</a> |
+                    {% endif %}
+                    {% if book[4] %}
+                        <a href="/return/{{ book[0] }}">归还</a> |
+                    {% endif %}
+                    <a href="/books">刷新</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <br>
+        <a href="/">首页</a> | 
+        <a href="/add_book">添加新书</a> | 
+        <a href="/users">管理用户</a>
+    </div>
+</body>
+</html>

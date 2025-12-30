@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>用户列表</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>👥 用户管理</h1>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="flashes">
+                    {% for msg in messages %}
+                        <li>{{ msg }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        <table border="1">
+            <tr>
+                <th>ID</th>
+                <th>用户名</th>
+                <th>角色</th>
+                <th>操作</th>
+            </tr>
+            {% for user in users %}
+            <tr>
+                <td>{{ user[0] }}</td>
+                <td>{{ user[1] }}</td>
+                <td>{% if user[2] %}管理员{% else %}普通用户{% endif %}</td>
+                <td>
+                    <a href="/delete_user/{{ user[0] }}">❌ 删除</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <br>
+        <h3>➕ 添加新用户</h3>
+        <form method="post" action="/add_user">
+            用户名: <input type="text" name="name" required> <br><br>
+            角色: 
+            <input type="radio" name="role" value="0" checked> 普通用户
+            <input type="radio" name="role" value="1"> 管理员
+            <br><br>
+            <button type="submit">添加用户</button>
+        </form>
+
+        <br>
+        <a href="/">首页</a> | 
+        <a href="/books">图书列表</a>
+    </div>
+</body>
+</html>
